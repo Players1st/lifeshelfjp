@@ -11,17 +11,13 @@ const showcaseUrl = (slug: string) => `${SHOWCASE_BASE}/${slug}/`;
 
 const icons = iconData as Record<string, ServiceIcon>;
 
-type ServiceInput = Omit<Service, 'id' | 'url' | 'icon' | 'ogImage'> & { url?: string };
-const define = (s: ServiceInput): Service => {
-  const { ogImage, ...icon } = icons[s.slug] ?? {};
-  return {
-    ...s,
-    id: s.slug,
-    url: s.url ?? showcaseUrl(s.slug),
-    icon: icon.svg ? (icon as Service['icon']) : undefined,
-    ogImage,
-  };
-};
+type ServiceInput = Omit<Service, 'id' | 'url' | 'icon'> & { url?: string };
+const define = (s: ServiceInput): Service => ({
+  ...s,
+  id: s.slug,
+  url: s.url ?? showcaseUrl(s.slug),
+  icon: icons[s.slug],
+});
 
 export const services: Service[] = [
   // ── 見守り・変化に気づく ───────────────────────────

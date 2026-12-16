@@ -27,14 +27,10 @@ export type ServiceStatus = 'available' | 'preregistration';
 /** テーマとの関連度。core はハブ・記事に優先掲載、related は補助的に掲載 */
 export type ServicePriority = 'core' | 'related';
 
-/** サービスのビジュアル素材（scripts/extract-icons.mjs で生成） */
+/** サービスのアイコン（showcase トップの inline SVG と背景色。scripts/extract-icons.mjs で生成） */
 export interface ServiceIcon {
-  /** アイコン背景色（showcase トップ） */
   bg: string;
-  /** アイコンの inline SVG（showcase トップ） */
   svg: string;
-  /** 各LPの og:image（1200×630） */
-  ogImage?: string;
 }
 
 export interface Service {
@@ -59,9 +55,7 @@ export interface Service {
   /** 料金の目安（公式サイト記載に基づく。最新情報は公式で確認） */
   price: string;
   priority: ServicePriority;
-  icon?: Omit<ServiceIcon, 'ogImage'>;
-  /** 各LPの og:image URL（1200×630） */
-  ogImage?: string;
+  icon?: ServiceIcon;
 }
 
 /** 特集記事などのメタ情報 */
