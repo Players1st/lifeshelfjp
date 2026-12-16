@@ -37,6 +37,8 @@ export type ServiceClickParams = {
   page_id: string;
   placement: string;
   position?: number;
+  /** カード内のどこが押されたか（'cta' | 'image'） */
+  link_part?: string;
   link_url: string;
 };
 
@@ -71,6 +73,7 @@ export function initOutboundTracking(root: Document | HTMLElement = document): v
       page_id: d.page ?? '',
       placement: d.placement ?? '',
       position: d.position ? Number(d.position) : undefined,
+      link_part: d.linkPart ?? 'cta',
       link_url: a.href,
     });
   };

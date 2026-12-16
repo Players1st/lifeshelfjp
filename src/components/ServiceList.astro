@@ -6,12 +6,22 @@ import ServiceCard from './ServiceCard.astro';
 interface Props {
   services: Service[];
   ctx: OutboundContext;
-  variant?: 'full' | 'compact';
+  variant?: 'full' | 'compact' | 'feature';
   columns?: 2 | 3;
   headingLevel?: 'h3' | 'h4';
 }
 const { services, ctx, variant = 'full', columns = 2, headingLevel } = Astro.props;
 ---
-<div class:list={['grid', columns === 3 ? 'grid--3' : 'grid--2']}>
+<div class:list={variant === 'feature' ? ['stack'] : ['grid', columns === 3 ? 'grid--3' : 'grid--2']}>
   {services.map((s, i) => <ServiceCard service={s} ctx={ctx} position={i + 1} variant={variant} headingLevel={headingLevel} />)}
 </div>
+<style>
+  /* feature は 1 件ずつ縦に並べ、本文幅に揃えて中央寄せ */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: var(--w-prose);
+    margin: 0 auto;
+  }
+</style>
