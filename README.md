@@ -58,6 +58,12 @@ npm run og -- home    # id を指定
 
 - ページを追加したら `ogImages` に1件追加して `npm run og` を実行
 
+## アクセス解析（Google タグ / GTM）
+
+- 全ページの `<head>` 先頭で Google タグ（GTM コンテナ `GTM-WGGDRD49`）を読み込みます（`src/components/Analytics.astro`、ID は `src/data/site.ts` の `analytics`）。
+- コンテナ内の GA4 設定（測定ID `G-G0MWNV6N1P`）により `page_view` が送信されます。
+- **本番ビルド（`npm run build`）のみ出力**し、`npm run dev` では読み込みません（ローカル閲覧を計測に混ぜないため）。開発中に確認したいときは `PUBLIC_ANALYTICS_IN_DEV=true npm run dev`。`npm run preview` は本番ビルドなのでタグが入ります。
+
 ## クリック計測
 
 サービスへのリンクはすべて `ServiceCard` が出力し、以下を自動で付けます。
@@ -65,23 +71,29 @@ npm run og -- home    # id を指定
 - URL: `https://showcase.p1st.app/<slug>/?utm_source=lifeshelf&utm_medium=referral&utm_campaign=<pageId>&utm_content=<placement>__<slug>`
 - 属性: `data-track="service-outbound" data-service-slug data-service-name data-page data-placement data-position`
 
-`initOutboundTracking()`（全ページで読み込み）が document でクリックを委譲して拾い、以下を送信します。
+`initOutboundTracking()`（全ページで読み込み）が document でクリックを委譲して拾い、`dataLayer.push({ event, ...params })`（GTM の標準形式）で以下を送ります。
 
 | イベント名 | パラメータ |
 |---|---|
 | `service_outbound_click` | `service_slug`, `service_name`, `page_id`, `placement`, `position`, `link_url` |
 | `consultation_outbound_click` | `consultation_name`, `page_id`, `link_url` |
 
-- `PUBLIC_GA_ID`（GA4 測定ID）を設定すると gtag が読み込まれ `gtag('event', …)` で送信。未設定時は `window.dataLayer` への push と `console.debug` のみ。
+- 開発サーバーでは `console.debug('[lifeshelf:track]', …)` にも出力されます。
 - 任意イベントは `window.lifeshelf.track('event_name', {...})` でも送れます。
-- GA4 で `service_slug` / `placement` / `page_id` をカスタムディメンションとして登録すると、ページ×位置×サービス別のCTRを集計できます。
+
+### GA4 に送るための GTM 設定（GTM 管理画面で実施）
+dataLayer のイベントは、GTM 側でタグを設定して初めて GA4 に届きます。
+
+1. **変数**（データレイヤーの変数）を作成: `service_slug`, `service_name`, `page_id`, `placement`, `position`, `link_url`, `consultation_name`
+2. **トリガー**（カスタムイベント）を作成: イベント名 `service_outbound_click` / `consultation_outbound_click`
+3. **タグ**（Google アナリティクス: GA4 イベント）を作成: 測定ID `G-G0MWNV6N1P`、イベント名は `{{Event}}` またはそれぞれの名前、イベントパラメータに上の変数を割り当て、トリガーに 2 を設定
+4. 公開後、GA4 の「管理 → カスタム定義」で `service_slug` / `placement` / `page_id` などをイベントスコープのカスタムディメンションとして登録すると、ページ×位置×サービス別のクリック数を集計できます
 
 ## 公開手順（GitHub Pages）
 
 1. GitHub にリポジトリを作成して push（`main` ブランチ）
 2. Settings → Pages → Source を **GitHub Actions** に設定
 3. Settings → Pages → Custom domain に `lifeshelf.jp` を設定し、DNS に GitHub Pages の A / AAAA レコード（apex）を登録、Enforce HTTPS を有効化
-4. （任意）Settings → Secrets and variables → Actions → **Variables** に `PUBLIC_GA_ID` を登録
 
 ## 掲載サービスの抽出
 
