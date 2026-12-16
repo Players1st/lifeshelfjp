@@ -42,8 +42,8 @@ const jsonLd = {
         親の介護や物忘れ、家族の備え、これからのお金。気になり始めたときに、何を整理すればよいかと、状況に合うWebサービス・ツールを落ち着いて探せるようにまとめています。
       </p>
       <div class="hero-cta">
-        <a class="btn" href="/care-dementia/">介護・認知症・家族の備え</a>
-        <a class="btn btn--ghost" href="/money-life/">介護・老後のお金</a>
+        <a class="btn btn--ghost hero-btn" href="/care-dementia/">介護・認知症・家族の備え<span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost hero-btn" href="/money-life/">介護・老後のお金<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -111,7 +111,10 @@ const jsonLd = {
 <style>
   .hero {
     padding: 64px 0 48px;
-    background: linear-gradient(180deg, var(--c-primary-soft), var(--c-bg));
+    background:
+      radial-gradient(ellipse 60% 80% at 85% 0%, rgba(242, 181, 68, 0.28), transparent 70%),
+      radial-gradient(ellipse 70% 90% at 10% 10%, rgba(240, 160, 120, 0.22), transparent 70%),
+      var(--c-bg);
   }
   .lead {
     max-width: 640px;
@@ -123,6 +126,18 @@ const jsonLd = {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 20px;
+  }
+  /* 2つの入口を同じ重み（どちらも非選択）で見せる */
+  .hero-btn {
+    padding: 12px 22px;
+    font-size: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .hero-btn span {
+    transition: transform 0.15s;
+  }
+  .hero-btn:hover span {
+    transform: translateX(3px);
   }
   .situations {
     list-style: none;

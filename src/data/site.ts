@@ -12,11 +12,22 @@ export const site = {
   utmSource: 'lifeshelf',
 } as const;
 
-/** グローバルナビ。テーマページを増やしたらここに追加 */
+/**
+ * グローバルナビ（ヘッダー）。テーマページ・主要記事を増やしたらここに追加。
+ * theme: true のものはフッターの「テーマ」欄にも並ぶ。
+ */
 export const nav = [
-  { href: '/care-dementia/', label: '介護・認知症・家族の備え' },
-  { href: '/money-life/', label: '介護・老後のお金' },
+  { href: '/care-dementia/', label: '介護・認知症・家族の備え', theme: true },
+  { href: '/care-dementia/first-steps/', label: '気になり始めたら', theme: false },
+  { href: '/money-life/', label: '介護・老後のお金', theme: true },
 ] as const;
+
+/** 現在のパスに最も長く一致するナビ項目の href（入れ子のパスで親子が両方選択されるのを防ぐ） */
+export function currentNavHref(pathname: string): string | undefined {
+  return nav
+    .filter((n) => pathname.startsWith(n.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+}
 
 /** 特集記事。新しい記事はここに追加すると一覧・導線に反映される */
 export const articles = {

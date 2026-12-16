@@ -21,6 +21,7 @@ src/
   data/            # コンテンツの一元管理（ページはここを参照するだけ）
     types.ts       # Service / ArticleMeta / タグ語彙の型
     services.ts    # 掲載サービス（showcase 由来）＋ getService / getServices / getServicesByTags
+    service-icons.json # サービスアイコン（scripts/extract-icons.mjs で生成）
     tags.ts        # タグの表示名
     site.ts        # サイト情報・ナビ・特集記事メタ
     axes.ts        # 介護ハブ「整理の4軸」と掲載サービス
@@ -72,3 +73,11 @@ src/
 
 出典はローカルの `../../showcase/<slug>/index.html`（title / meta description / 見出し・本文）。外部クローリングはしていません。
 core 14件＋related 4件＝18件（`priority` で区別）。うち10件は事前登録段階（`status: 'preregistration'`）。
+
+### サービスアイコン
+各カードのアイコンは showcase トップページ（`showcase/index.html`）の inline SVG と背景色を流用しています。
+サービスを追加・変更したら、次のコマンドで `src/data/service-icons.json` を作り直してください（`services.ts` の slug のみ抽出）。
+
+```bash
+node scripts/extract-icons.mjs ../../showcase/index.html
+```

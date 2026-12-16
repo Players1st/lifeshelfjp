@@ -22,7 +22,10 @@ const attrs = outboundDataAttrs(s, ctx, position);
       : <span class="badge badge--ok">利用できます</span>}
     <span class="price small">{s.price}</span>
   </div>
-  <H class="name">{s.name}</H>
+  <div class="head">
+    {s.icon && <span class="icon" style={`background:${s.icon.bg}`} set:html={s.icon.svg} />}
+    <H class="name">{s.name}</H>
+  </div>
   <p class="summary">{s.summary}</p>
   <dl class="facts">
     <div><dt>こんな人・状況に</dt><dd>{s.target}</dd></div>
@@ -64,15 +67,32 @@ const attrs = outboundDataAttrs(s, ctx, position);
     border-radius: 999px;
   }
   .badge--ok {
-    background: var(--c-primary-soft);
-    color: var(--c-primary);
+    background: var(--c-sage-soft);
+    color: var(--c-sage);
   }
   .badge--pre {
     background: var(--c-accent-soft);
-    color: #7a5a22;
+    color: var(--c-accent-ink);
   }
   .price {
     color: var(--c-ink-soft);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+  .icon :global(svg) {
+    width: 32px;
+    height: 32px;
   }
   .name {
     margin: 0;
@@ -100,7 +120,7 @@ const attrs = outboundDataAttrs(s, ctx, position);
     gap: 8px;
     font-size: 0.9rem;
     background: var(--c-bg);
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 12px 14px;
   }
   .fit-h {
@@ -115,7 +135,7 @@ const attrs = outboundDataAttrs(s, ctx, position);
   }
   .ok li::marker {
     content: '○ ';
-    color: var(--c-primary);
+    color: var(--c-sage);
   }
   .ng li::marker {
     content: '△ ';

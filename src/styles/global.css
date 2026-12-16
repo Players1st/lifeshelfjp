@@ -1,17 +1,26 @@
 :root {
-  --c-bg: #f7f5f0;
+  /* 温かく、やわらかい配色（朝の光・木のぬくもりをイメージ）。文字色はすべて WCAG AA（4.5:1）以上 */
+  --c-bg: #fff9f2;
   --c-surface: #ffffff;
-  --c-ink: #2b2f2d;
-  --c-ink-soft: #5b625e;
-  --c-line: #e3dfd5;
-  --c-primary: #3f6b5c;
+  --c-ink: #3b302a;
+  --c-ink-soft: #6e6058;
+  --c-line: #f1e3d3;
+  /* ボタン背景（白文字 4.6:1） */
+  --c-primary: #bd5631;
+  --c-primary-hover: #a84a28;
   --c-primary-ink: #ffffff;
-  --c-primary-soft: #e7efe9;
-  --c-accent: #b88a3e;
-  --c-accent-soft: #f6eedd;
-  --c-note: #eef2f5;
-  --radius: 12px;
-  --shadow: 0 1px 2px rgba(30, 40, 35, 0.06), 0 4px 16px rgba(30, 40, 35, 0.05);
+  --c-primary-soft: #fde9dc;
+  /* リンク・見出しアクセントの文字色（クリーム背景で 5.4:1） */
+  --c-link: #a84a28;
+  --c-accent: #f2b544;
+  --c-accent-soft: #fff1d6;
+  --c-accent-ink: #9a5b12;
+  --c-sage: #3e7556;
+  --c-sage-soft: #e6f3ea;
+  --c-tint: #fff3e6;
+  --c-note: #fff6ec;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(120, 70, 30, 0.05), 0 6px 20px rgba(120, 70, 30, 0.06);
   --w-content: 1080px;
   --w-prose: 720px;
   --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
@@ -43,7 +52,7 @@ img {
 }
 
 a {
-  color: var(--c-primary);
+  color: var(--c-link);
   text-underline-offset: 3px;
 }
 
@@ -95,7 +104,7 @@ p {
 }
 
 .section--tint {
-  background: var(--c-surface);
+  background: var(--c-tint);
   border-top: 1px solid var(--c-line);
   border-bottom: 1px solid var(--c-line);
 }
@@ -113,7 +122,7 @@ p {
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--c-primary);
+  color: var(--c-link);
   letter-spacing: 0.1em;
   margin-bottom: 8px;
 }
@@ -151,15 +160,26 @@ p {
   background: var(--c-primary);
   color: var(--c-primary-ink);
   border: 1px solid var(--c-primary);
+  box-shadow: 0 2px 8px rgba(189, 86, 49, 0.22);
+  transition: background-color 0.15s, transform 0.15s;
 }
 
 .btn:hover {
-  filter: brightness(1.08);
+  background: var(--c-primary-hover);
+  border-color: var(--c-primary-hover);
+  transform: translateY(-1px);
 }
 
 .btn--ghost {
-  background: transparent;
-  color: var(--c-primary);
+  background: var(--c-surface);
+  color: var(--c-link);
+  border-color: #efc7b3;
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: var(--c-primary-soft);
+  border-color: var(--c-link);
 }
 
 .muted {
