@@ -12,6 +12,19 @@ export const site = {
   utmSource: 'lifeshelf',
 } as const;
 
+/** 運営会社（showcase・Tokyo Update と共通） */
+export const operator = {
+  name: '株式会社プレイヤーズファースト',
+  url: 'https://company.p1st.app/',
+} as const;
+
+/** 法務系ページ（運営会社サイトの共通ページへリンク） */
+export const legalLinks = [
+  { href: 'https://company.p1st.app/terms/', label: '利用規約' },
+  { href: 'https://company.p1st.app/privacy/', label: 'プライバシーポリシー' },
+  { href: 'https://company.p1st.app/tokushoho/', label: '特定商取引法に基づく表記' },
+] as const;
+
 /**
  * グローバルナビ（ヘッダー）。テーマページ・主要記事を増やしたらここに追加。
  * theme: true のものはフッターの「テーマ」欄にも並ぶ。

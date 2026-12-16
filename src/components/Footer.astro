@@ -1,5 +1,5 @@
 ---
-import { site, nav, articleList } from '@/data/site';
+import { site, nav, articleList, legalLinks, operator } from '@/data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -24,6 +24,12 @@ const year = new Date().getFullYear();
         具体的な判断は、かかりつけ医、地域包括支援センター、専門家などにご相談ください。
       </p>
       <p>掲載サービスの料金・提供状況は変わることがあります。最新情報は各サービスの公式サイトでご確認ください。</p>
+    </div>
+    <div class="legal small">
+      <ul class="legal-links" aria-label="規約・ポリシー">
+        {legalLinks.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+      </ul>
+      <p class="operator">運営会社：<a href={operator.url} target="_blank" rel="noopener">{operator.name}</a></p>
     </div>
     <p class="small muted copy">&copy; {year} {site.name}</p>
   </div>
@@ -72,6 +78,30 @@ const year = new Date().getFullYear();
     margin-top: 28px;
     padding-top: 18px;
     color: var(--c-ink-soft);
+  }
+  .legal {
+    border-top: 1px solid #e8d5c0;
+    margin-top: 18px;
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .legal-links li {
+    margin: 0;
+  }
+  .legal a {
+    text-decoration: underline;
+  }
+  .operator {
+    margin: 0;
   }
   .copy {
     margin: 12px 0 0;
