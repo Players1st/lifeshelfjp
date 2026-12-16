@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <p class="h">テーマ</p>
-        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <ul>{nav.filter((n) => n.theme).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
       </div>
       <div>
         <p class="h">特集</p>

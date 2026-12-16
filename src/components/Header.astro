@@ -1,6 +1,6 @@
 ---
-import { site, nav } from '@/data/site';
-const path = Astro.url.pathname;
+import { site, nav, currentNavHref } from '@/data/site';
+const current = currentNavHref(Astro.url.pathname);
 ---
 <header class="site-header">
   <div class="container inner">
@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
     <nav aria-label="メイン">
       <ul>
         {nav.map((n) => (
-          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          <li><a href={n.href} aria-current={n.href === current ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
