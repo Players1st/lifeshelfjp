@@ -44,6 +44,20 @@ src/
 - **記事追加**: `site.ts` の `articles` にメタを追加 → `ArticleLayout` でページを作成（トップ・フッターに自動で並ぶ）。
 - **個別サービスページ**: `src/pages/services/[slug].astro` で `getStaticPaths()` から `services` を返せば静的生成できます。
 
+## SNS シェア（OGP）
+
+全ページに `og:*` と `twitter:*`（`summary_large_image`）を出力します（`src/layouts/BaseLayout.astro`）。
+
+- og:image は `public/og/<pageId>.png`（1200×630）。定義は `src/data/site.ts` の `ogImages`。未定義の pageId は `home.png` を使用
+- 画像の生成（Mac のローカル Chrome をヘッドレスで使用。文言やデザインを変えたら再生成してコミット）:
+
+```bash
+npm run og            # 全件
+npm run og -- home    # id を指定
+```
+
+- ページを追加したら `ogImages` に1件追加して `npm run og` を実行
+
 ## クリック計測
 
 サービスへのリンクはすべて `ServiceCard` が出力し、以下を自動で付けます。
