@@ -65,3 +65,49 @@ export const articles = {
 } satisfies Record<string, ArticleMeta>;
 
 export const articleList: ArticleMeta[] = Object.values(articles);
+
+/**
+ * SNS シェア用 og:image の定義。id はページの pageId と一致させる（BaseLayout が /og/<id>.png を参照）。
+ * 画像は `npm run og` で public/og/ に生成する。ここに無い pageId は home の画像を使う。
+ */
+export interface OgImageDef {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+}
+
+export const ogImages: OgImageDef[] = [
+  {
+    id: 'home',
+    eyebrow: '暮らし・生活のWebサービスガイド',
+    title: '暮らしの「気になる」を、\n棚に並べて、ひとつずつ。',
+    subtitle: '親の介護・認知症・家族の備え・お金の出入り',
+  },
+  {
+    id: 'care-dementia',
+    eyebrow: 'テーマ',
+    title: '親の介護・認知症・\n家族の備え',
+    subtitle: '4つの軸で落ち着いて整理する',
+  },
+  {
+    id: 'first-steps',
+    eyebrow: '特集',
+    title: '親の介護・認知症が\n気になり始めたら',
+    subtitle: '最初に整理したいことと役立つWebサービスまとめ',
+  },
+  {
+    id: 'money-life',
+    eyebrow: '特集',
+    title: '介護・老後の\n「お金の出入り」を見える化',
+    subtitle: 'Webツール・シミュレーションまとめ',
+  },
+];
+
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+/** pageId に対応する og:image のパス（未定義なら home） */
+export function ogImagePath(pageId: string): string {
+  const id = ogImages.some((o) => o.id === pageId) ? pageId : 'home';
+  return `/og/${id}.png`;
+}

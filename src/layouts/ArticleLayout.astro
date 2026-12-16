@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import type { ArticleMeta } from '@/data/types';
-import { site } from '@/data/site';
+import { site, ogImagePath } from '@/data/site';
 
 interface Props {
   article: ArticleMeta;
@@ -21,6 +21,7 @@ const jsonLd = {
   dateModified: article.updated,
   inLanguage: 'ja',
   mainEntityOfPage: new URL(article.path, site.url).toString(),
+  image: new URL(ogImagePath(pageId), site.url).toString(),
   publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
 };
 const fmt = (d: string) => d.replaceAll('-', '.');

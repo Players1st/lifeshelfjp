@@ -1,6 +1,6 @@
 ---
 import '@/styles/global.css';
-import { site } from '@/data/site';
+import { site, ogImagePath, ogImageSize } from '@/data/site';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Analytics from '@/components/Analytics.astro';
@@ -19,6 +19,8 @@ const { title, description = site.description, pageId, ogType = 'website', jsonL
 const isHome = Astro.url.pathname === '/';
 const fullTitle = isHome ? `${site.name}（${site.nameJa}）｜${site.tagline}` : `${title}｜${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImage = new URL(ogImagePath(pageId), site.url).toString();
+const ogImageAlt = isHome ? `${site.name}｜${site.tagline}` : `${title}｜${site.name}`;
 const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
@@ -37,7 +39,16 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={site.locale} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(ogImageSize.width)} />
+    <meta property="og:image:height" content={String(ogImageSize.height)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     <Analytics pageId={pageId} />
   </head>
