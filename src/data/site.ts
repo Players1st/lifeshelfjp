@@ -12,6 +12,15 @@ export const site = {
   utmSource: 'lifeshelf',
 } as const;
 
+/**
+ * 計測（Google タグ / GTM コンテナ）。ID は公開されるものなのでリポジトリで管理する。
+ * 本番ビルド（npm run build）でのみ出力し、開発サーバーでは読み込まない（ローカルの閲覧を計測に混ぜないため）。
+ * 開発中に確認したいときは PUBLIC_ANALYTICS_IN_DEV=true npm run dev。
+ */
+export const analytics = {
+  gtmId: 'GTM-WGGDRD49',
+} as const;
+
 /** 運営会社（showcase・Tokyo Update と共通） */
 export const operator = {
   name: '株式会社プレイヤーズファースト',

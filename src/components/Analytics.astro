@@ -1,23 +1,20 @@
 ---
 /**
- * GA4 タグ＋外部リンククリック計測の初期化。
- * PUBLIC_GA_ID が未設定ならタグは出さず、クリックは dataLayer / console.debug に流れる。
+ * Google タグ（GTM コンテナ）の読み込み＋外部リンククリック計測の初期化。
+ * スニペットは Issue #7 で取得したもの。本番ビルドのみ出力する（site.ts の analytics を参照）。
  */
-interface Props {
-  pageId: string;
-}
-const { pageId } = Astro.props;
-const gaId = import.meta.env.PUBLIC_GA_ID;
+import { analytics } from '@/data/site';
+
+const enabled = import.meta.env.PROD || import.meta.env.PUBLIC_ANALYTICS_IN_DEV === 'true';
+const { gtmId } = analytics;
 ---
-{gaId && (
+{enabled && (
   <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline define:vars={{ gaId, pageId }}>
+    <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
+      function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', gaId, { page_id: pageId });
     </script>
   </>
 )}

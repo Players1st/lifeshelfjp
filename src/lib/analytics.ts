@@ -1,16 +1,13 @@
 /**
- * クライアント側の計測ユーティリティ（GA4 想定）。
- * - gtag が読み込まれていれば gtag('event', ...) で送信
- * - 併せて window.dataLayer にも push（GTM へ移行しても使えるように）
- * - いずれも無い開発環境では console.debug に出すだけ
- *
- * 推奨: GA4 管理画面で service_slug / placement / page_id をカスタムディメンション登録する。
+ * クライアント側の計測ユーティリティ（Google タグ / GTM コンテナ想定）。
+ * - イベントは GTM の標準形式 `dataLayer.push({ event, ...params })` で送る
+ *   → GTM で「カスタムイベント」トリガー＋ GA4 イベントタグを設定して GA4 に送信する（README 参照）
+ * - 開発サーバーでは console.debug にも出す（Google タグは本番ビルドのみ読み込まれる）
  */
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
     lifeshelf?: { track: typeof trackEvent };
   }
 }
@@ -19,15 +16,10 @@ export type EventParams = Record<string, string | number | boolean | undefined>;
 
 /** 任意のカスタムイベントを送信する */
 export function trackEvent(name: string, params: EventParams = {}): void {
-  const payload = { ...params, transport_type: 'beacon' };
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', name, payload);
-  } else {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, ...payload });
-  }
-  if (import.meta.env.DEV || typeof window.gtag !== 'function') {
-    console.debug('[lifeshelf:track]', name, payload);
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: name, ...params });
+  if (import.meta.env.DEV) {
+    console.debug('[lifeshelf:track]', name, params);
   }
 }
 

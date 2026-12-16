@@ -28,6 +28,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Analytics />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -50,7 +51,6 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     {ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
-    <Analytics pageId={pageId} />
   </head>
   <body data-page={pageId}>
     <a class="visually-hidden" href="#main">本文へスキップ</a>
