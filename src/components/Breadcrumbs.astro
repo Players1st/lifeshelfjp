@@ -1,0 +1,43 @@
+---
+import { site } from '@/data/site';
+interface Props {
+  items: { href?: string; label: string }[];
+}
+const items = [{ href: '/', label: 'トップ' }, ...Astro.props.items];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.label,
+    ...(it.href ? { item: new URL(it.href, site.url).toString() } : {}),
+  })),
+};
+---
+<nav aria-label="パンくずリスト" class="crumbs container small">
+  <ol>
+    {items.map((it, i) => (
+      <li>{it.href && i < items.length - 1 ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style>
+  .crumbs {
+    padding-top: 14px;
+  }
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    color: var(--c-ink-soft);
+  }
+  li + li::before {
+    content: '›';
+    margin-right: 4px;
+  }
+</style>

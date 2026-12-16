@@ -1,0 +1,38 @@
+---
+import type { Consultation } from '@/data/consultations';
+interface Props {
+  items: Consultation[];
+}
+const { items } = Astro.props;
+---
+<ul class="consult">
+  {items.map((c) => (
+    <li class="card">
+      <p class="name">
+        {c.url ? <a href={c.url} target="_blank" rel="noopener" data-track="consultation-outbound" data-consultation-name={c.name}>{c.name}<span aria-hidden="true"> ↗</span></a> : c.name}
+      </p>
+      <p class="small">{c.description}</p>
+      {c.local && <p class="small muted hint">「（親が住む市区町村名） {c.name.replace(/・.*$/, '')}」などで検索すると見つかります。</p>}
+    </li>
+  ))}
+</ul>
+<style>
+  .consult {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .name {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+  .hint {
+    margin-top: 6px;
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import type { Service } from '@/data/types';
+import type { OutboundContext } from '@/lib/outbound';
+import ServiceCard from './ServiceCard.astro';
+
+interface Props {
+  services: Service[];
+  ctx: OutboundContext;
+  variant?: 'full' | 'compact';
+  columns?: 2 | 3;
+  headingLevel?: 'h3' | 'h4';
+}
+const { services, ctx, variant = 'full', columns = 2, headingLevel } = Astro.props;
+---
+<div class:list={['grid', columns === 3 ? 'grid--3' : 'grid--2']}>
+  {services.map((s, i) => <ServiceCard service={s} ctx={ctx} position={i + 1} variant={variant} headingLevel={headingLevel} />)}
+</div>

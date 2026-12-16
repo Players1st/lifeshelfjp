@@ -1,0 +1,169 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceList from '@/components/ServiceList.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { site, articleList } from '@/data/site';
+import { situations } from '@/data/situations';
+import { getServices } from '@/data/services';
+
+const pageId = 'home';
+// ピックアップ：すぐ使える・登録不要のものを中心に、テーマの幅が伝わる順で
+const pickup = getServices(['kazokudayori', 'osaifu-check', 'kaigonosoba', 'mimamorihomecheck', 'nenkin-kuriage', 'tetsuzukicho']);
+
+const themes = [
+  {
+    href: '/care-dementia/',
+    title: '親の介護・認知症・家族の備え',
+    text: '見守り、住まいの安全、介護や入院の段取り、家族での備え。4つの軸で落ち着いて整理します。',
+  },
+  {
+    href: '/money-life/',
+    title: '介護・老後のお金の出入り',
+    text: '介護費用・年金・相続・毎月の固定費。お金の「入る」「出る」をざっくり見える化します。',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: site.nameJa,
+  url: site.url + '/',
+  description: site.description,
+  inLanguage: 'ja',
+};
+---
+<BaseLayout title={site.name} pageId={pageId} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">暮らし・生活のWebサービスガイド</p>
+      <h1>暮らしの「気になる」を、<br />棚に並べて、ひとつずつ。</h1>
+      <p class="lead">
+        親の介護や物忘れ、家族の備え、これからのお金。気になり始めたときに、何を整理すればよいかと、状況に合うWebサービス・ツールを落ち着いて探せるようにまとめています。
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="/care-dementia/">介護・認知症・家族の備え</a>
+        <a class="btn btn--ghost" href="/money-life/">介護・老後のお金</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="situations-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="situations-h">いまの状況から探す</h2>
+        <p>近いものを選んでください。整理のしかたと、役立つサービスをご案内します。</p>
+      </div>
+      <ul class="situations">
+        {situations.map((s) => (
+          <li>
+            <a class="situation card" href={s.href} data-situation={s.id}>
+              <span class="icon" aria-hidden="true">{s.icon}</span>
+              <span>
+                <span class="label">{s.label}</span>
+                <span class="desc small muted">{s.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="pickup-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="pickup-h">ピックアップサービス</h2>
+        <p>無料ですぐ試せるものから、事前登録を受け付けている新しいサービスまで。</p>
+      </div>
+      <ServiceList services={pickup} ctx={{ page: pageId, placement: 'pickup' }} variant="compact" columns={3} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="features-h">特集</h2>
+      </div>
+      <div class="grid grid--2">
+        {articleList.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="themes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="themes-h">テーマから探す</h2>
+        <p>テーマは順次増やしていきます。</p>
+      </div>
+      <div class="grid grid--2">
+        {themes.map((t) => (
+          <a class="theme card" href={t.href}>
+            <span class="t">{t.title}</span>
+            <span class="small muted">{t.text}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .hero {
+    padding: 64px 0 48px;
+    background: linear-gradient(180deg, var(--c-primary-soft), var(--c-bg));
+  }
+  .lead {
+    max-width: 640px;
+    color: var(--c-ink-soft);
+    font-size: 1.05rem;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .situations {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .situation {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    text-decoration: none;
+    color: var(--c-ink);
+    height: 100%;
+  }
+  .situation:hover,
+  .theme:hover {
+    border-color: var(--c-primary);
+  }
+  .icon {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+  .label {
+    display: block;
+    font-weight: 700;
+  }
+  .desc {
+    display: block;
+  }
+  .theme {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--c-ink);
+  }
+  .theme .t {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+</style>

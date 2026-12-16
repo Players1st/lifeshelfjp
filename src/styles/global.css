@@ -1,0 +1,180 @@
+:root {
+  --c-bg: #f7f5f0;
+  --c-surface: #ffffff;
+  --c-ink: #2b2f2d;
+  --c-ink-soft: #5b625e;
+  --c-line: #e3dfd5;
+  --c-primary: #3f6b5c;
+  --c-primary-ink: #ffffff;
+  --c-primary-soft: #e7efe9;
+  --c-accent: #b88a3e;
+  --c-accent-soft: #f6eedd;
+  --c-note: #eef2f5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(30, 40, 35, 0.06), 0 4px 16px rgba(30, 40, 35, 0.05);
+  --w-content: 1080px;
+  --w-prose: 720px;
+  --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--c-primary);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+}
+h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+}
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.container {
+  max-width: var(--w-content);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.prose {
+  max-width: var(--w-prose);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section--tint {
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-head p {
+  color: var(--c-ink-soft);
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c-primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: var(--c-primary);
+  color: var(--c-primary-ink);
+  border: 1px solid var(--c-primary);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.muted {
+  color: var(--c-ink-soft);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

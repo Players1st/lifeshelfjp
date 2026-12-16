@@ -1,0 +1,37 @@
+---
+import type { ArticleMeta } from '@/data/types';
+interface Props {
+  article: ArticleMeta;
+  label?: string;
+}
+const { article, label = '特集' } = Astro.props;
+---
+<a class="article card" href={article.path}>
+  <span class="eyebrow">{label}</span>
+  <span class="title">{article.title}</span>
+  <span class="desc small muted">{article.description}</span>
+  <span class="more small">読む →</span>
+</a>
+<style>
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--c-ink);
+    transition: border-color 0.15s;
+  }
+  .article:hover {
+    border-color: var(--c-primary);
+  }
+  .title {
+    font-weight: 700;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+  .more {
+    color: var(--c-primary);
+    font-weight: 700;
+    margin-top: auto;
+  }
+</style>

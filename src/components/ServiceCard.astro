@@ -1,0 +1,143 @@
+---
+import type { Service } from '@/data/types';
+import { buildOutboundUrl, outboundDataAttrs, type OutboundContext } from '@/lib/outbound';
+import { tagLabels } from '@/data/tags';
+
+interface Props {
+  service: Service;
+  ctx: OutboundContext;
+  position?: number;
+  /** full: 向いている人・注意点まで表示 / compact: 概要のみ */
+  variant?: 'full' | 'compact';
+  headingLevel?: 'h3' | 'h4';
+}
+const { service: s, ctx, position, variant = 'full', headingLevel: H = 'h3' } = Astro.props;
+const href = buildOutboundUrl(s, ctx);
+const attrs = outboundDataAttrs(s, ctx, position);
+---
+<article class:list={['service card', `service--${variant}`]} id={`svc-${ctx.placement}-${s.slug}`}>
+  <div class="meta">
+    {s.status === 'preregistration'
+      ? <span class="badge badge--pre">事前登録受付中</span>
+      : <span class="badge badge--ok">利用できます</span>}
+    <span class="price small">{s.price}</span>
+  </div>
+  <H class="name">{s.name}</H>
+  <p class="summary">{s.summary}</p>
+  <dl class="facts">
+    <div><dt>こんな人・状況に</dt><dd>{s.target}</dd></div>
+    {variant === 'full' && <div><dt>整理できること</dt><dd>{s.problem}</dd></div>}
+  </dl>
+  {variant === 'full' && (
+    <div class="fit">
+      <div>
+        <p class="fit-h">向いている人</p>
+        <ul class="ok">{s.bestFor.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div>
+        <p class="fit-h">注意点・向いていない場合</p>
+        <ul class="ng">{s.notFor.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  )}
+  <ul class="tags" aria-label="タグ">{s.tags.map((t) => <li>{tagLabels[t]}</li>)}</ul>
+  <a class="btn cta" href={href} target="_blank" rel="noopener" {...attrs}>
+    公式サイトを見る<span aria-hidden="true">↗</span><span class="visually-hidden">（{s.name}・新しいタブで開きます）</span>
+  </a>
+</article>
+<style>
+  .service {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .badge--ok {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+  .badge--pre {
+    background: var(--c-accent-soft);
+    color: #7a5a22;
+  }
+  .price {
+    color: var(--c-ink-soft);
+  }
+  .name {
+    margin: 0;
+  }
+  .summary {
+    margin: 0;
+  }
+  .facts {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .facts div {
+    margin-bottom: 4px;
+  }
+  dt {
+    font-weight: 700;
+    color: var(--c-ink-soft);
+    font-size: 0.8rem;
+  }
+  dd {
+    margin: 0;
+  }
+  .fit {
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    background: var(--c-bg);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .fit-h {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--c-ink-soft);
+    margin: 0 0 2px;
+  }
+  .fit ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .ok li::marker {
+    content: '○ ';
+    color: var(--c-primary);
+  }
+  .ng li::marker {
+    content: '△ ';
+    color: var(--c-accent);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tags li {
+    font-size: 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    padding: 0 10px;
+    color: var(--c-ink-soft);
+  }
+  .cta {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+</style>

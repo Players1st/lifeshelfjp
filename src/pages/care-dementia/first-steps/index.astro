@@ -1,0 +1,202 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import ServiceList from '@/components/ServiceList.astro';
+import ConsultationList from '@/components/ConsultationList.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import Notice from '@/components/Notice.astro';
+import { articles } from '@/data/site';
+import { getServices } from '@/data/services';
+import { careConsultations } from '@/data/consultations';
+
+const article = articles.firstSteps;
+const pageId = 'first-steps';
+const ctx = (placement: string) => ({ page: pageId, placement });
+
+const toc = [
+  { id: 'intro', label: 'はじめに：気になり始めた今が、整理を始めるちょうどいいとき' },
+  { id: 'step-1', label: '1. 今の様子を、責めずに記録する' },
+  { id: 'step-2', label: '2. 相談先を、先に知っておく' },
+  { id: 'step-3', label: '3. 暮らし・住まい・通院の負担を減らす' },
+  { id: 'step-4', label: '4. お金と家族の備えを、少しずつ話す' },
+  { id: 'quick', label: '状況別の早見表' },
+  { id: 'faq', label: 'よくある疑問' },
+  { id: 'consultation', label: '公的な窓口・相談先' },
+];
+---
+<ArticleLayout
+  article={article}
+  pageId={pageId}
+  breadcrumbs={[{ href: '/care-dementia/', label: '親の介護・認知症・家族の備え' }, { label: article.shortTitle }]}
+  toc={toc}
+  lead="親の物忘れが増えた気がする、電話の声に元気がない、実家に帰ったら家の様子が少し違った。そんな「気になる」を感じたときに、慌てずに整理したい4つのことと、それぞれに役立つWebサービスをまとめました。"
+>
+  <section id="intro" class="prose">
+    <h2>はじめに：気になり始めた今が、整理を始めるちょうどいいとき</h2>
+    <p>
+      親の変化に気づいたとき、「もし認知症だったら」「介護が始まったらどうしよう」と、先のことまで一気に考えてしまうことがあります。
+      けれど、気になることがあるからといって、すぐに何かを決めなければいけないわけではありません。
+    </p>
+    <p>
+      むしろ、本人も家族も落ち着いて話ができる今のうちに、少しずつ情報を集め、相談先を知っておくことが、あとで家族みんなの負担を軽くしてくれます。
+      この記事では、整理の順番を次の4つに分けて紹介します。
+    </p>
+    <ol>
+      <li><a href="#step-1">今の様子を、責めずに記録する</a></li>
+      <li><a href="#step-2">相談先を、先に知っておく</a></li>
+      <li><a href="#step-3">暮らし・住まい・通院の負担を減らす</a></li>
+      <li><a href="#step-4">お金と家族の備えを、少しずつ話す</a></li>
+    </ol>
+    <p>順番どおりでなくてもかまいません。気になるところから読んでみてください。</p>
+  </section>
+
+  <section id="step-1">
+    <div class="prose">
+      <h2>1. 今の様子を、責めずに記録する</h2>
+      <p>
+        物忘れや体調の変化は、日によって波があるものです。一度の出来事で判断せず、「いつ・どんなことがあったか」を簡単にメモしておくと、
+        あとで医師や相談窓口に話すときにも役立ちます。
+      </p>
+      <h3>記録しておきたいことの例</h3>
+      <ul>
+        <li>同じ話を繰り返す、約束を忘れるなど、気になった出来事と日付</li>
+        <li>食事・睡眠・外出の様子の変化</li>
+        <li>家の中の様子（郵便物がたまっている、冷蔵庫に同じものが増えているなど）</li>
+      </ul>
+      <p>
+        本人に「最近おかしいよ」と伝えると、傷ついたり、かえって話しにくくなったりすることもあります。
+        確認するような聞き方ではなく、普段の会話の中で様子を知る工夫が、本人の気持ちを守ることにもつながります。
+      </p>
+      <h3>離れていても様子を知るためのサービス</h3>
+      <p>LINEやスマートウォッチなど、親が普段使っているものに合わせて選ぶのが続けるコツです。</p>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['kazokudayori', 'famstatus', 'karadabiyori'])} ctx={ctx('step-1')} />
+    </div>
+  </section>
+
+  <section id="step-2">
+    <div class="prose">
+      <h2>2. 相談先を、先に知っておく</h2>
+      <p>
+        「まだ相談するほどではないかも」と感じる段階でも、相談先を知っておくだけで安心感が違います。
+        高齢者の暮らしや介護の総合的な相談窓口として、親が住んでいる地域ごとに<strong>地域包括支援センター</strong>があります。
+        介護保険のこと、物忘れのこと、どこに相談すればよいか分からないことなど、幅広く相談できます。
+      </p>
+      <p>
+        物忘れが気になる場合は、まずは親のかかりつけ医に相談するのも一つの方法です。
+        受診を本人にどう切り出すかは悩みやすいところなので、健康診断のついでに相談する、家族も一緒に受けるなど、本人が身構えにくい形を考えてみてください。
+      </p>
+      <Notice title="この段階で決めておけると安心なこと">
+        <ul>
+          <li>親が住む地域の地域包括支援センターの名前と連絡先</li>
+          <li>家族のうち、主に連絡や相談を担当する人</li>
+          <li>親のかかりつけ医の名前</li>
+        </ul>
+      </Notice>
+      <h3>介護の「何から？」を一緒に整理してくれるサービス</h3>
+      <p>
+        専門用語が分からなくても、困っていることをそのまま伝えると、今日やることを整理してくれるタイプのサービスもあります。
+        相談窓口に行く前の頭の整理にも使えます。
+      </p>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['kaigonosoba'])} ctx={ctx('step-2')} />
+    </div>
+  </section>
+
+  <section id="step-3">
+    <div class="prose">
+      <h2>3. 暮らし・住まい・通院の負担を減らす</h2>
+      <p>
+        親が今の暮らしを続けやすくするために、住まいの安全や、薬・通院の負担を少しずつ見直していくことも大切です。
+        大がかりな改修や生活の変更でなくても、照明を足す、つまずきやすい物を片づけるといった小さな工夫から始められます。
+      </p>
+      <ul>
+        <li><strong>住まい</strong>：段差、滑りやすい床、夜間の暗い廊下など</li>
+        <li><strong>服薬・通院</strong>：飲み忘れ、通院の付き添い、診察内容の共有</li>
+        <li><strong>入院</strong>：急な入院や予定入院のときの、当日の流れや書類の確認</li>
+      </ul>
+      <h3>暮らしの負担を減らすためのサービス</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['mimamorihomecheck', 'ukarte', 'nyuinnavi'])} ctx={ctx('step-3')} />
+    </div>
+  </section>
+
+  <section id="step-4">
+    <div class="prose">
+      <h2>4. お金と家族の備えを、少しずつ話す</h2>
+      <p>
+        介護にどのくらいの費用がかかりそうか、親の年金や貯蓄でどのくらい賄えそうか。
+        お金の話は切り出しにくいものですが、判断が難しくなってからでは本人の希望を確かめにくくなります。
+      </p>
+      <p>
+        いきなり通帳を見せてもらう必要はありません。まずは無料のツールで一般的な目安を知り、
+        「こういうツールがあったんだけど」と話のきっかけにするのも一つの方法です。
+        あわせて、本人の希望や大切な情報を、家族が分かる形で残しておくことも考えてみてください。
+      </p>
+      <h3>お金の目安を知る・家族で共有するためのサービス</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['osaifu-check', 'sonae-check', 'nokosucloud', 'omoinokoe'])} ctx={ctx('step-4')} />
+    </div>
+    <div class="prose">
+      <p>年金や相続まで含めたお金の整理は、こちらの特集で詳しく紹介しています。</p>
+      <ArticleCard article={articles.moneyLife} label="あわせて読みたい" />
+    </div>
+  </section>
+
+  <section id="quick" class="prose">
+    <h2>状況別の早見表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">こんな状況なら</th><th scope="col">まず考えたいこと</th><th scope="col">関連する項目</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>電話では元気そうだけど、なんとなく気になる</td><td>普段の様子を知る仕組みをつくる</td><td><a href="#step-1">1. 今の様子を記録する</a></td></tr>
+          <tr><td>物忘れが増えた気がする</td><td>記録をつけ、相談先とかかりつけ医を確認する</td><td><a href="#step-1">1</a>・<a href="#step-2">2</a></td></tr>
+          <tr><td>実家での転倒や、薬の飲み忘れが心配</td><td>住まいと服薬の負担を見直す</td><td><a href="#step-3">3. 暮らしの負担を減らす</a></td></tr>
+          <tr><td>入院や介護が始まり、何から手をつければいいか分からない</td><td>相談窓口と、今日やることの整理</td><td><a href="#step-2">2</a>・<a href="#step-3">3</a></td></tr>
+          <tr><td>介護費用や、親の希望をまだ聞けていない</td><td>お金の目安を知り、話のきっかけをつくる</td><td><a href="#step-4">4. お金と家族の備え</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq" class="prose">
+    <h2>よくある疑問</h2>
+    <h3>親に気づかれずに見守ることに、抵抗があります。</h3>
+    <p>
+      見守りの方法は、本人との関係や考え方によって合う・合わないがあります。
+      可能であれば「離れていて心配だから」と率直に伝え、本人が納得できる方法を一緒に選ぶと、長く続けやすくなります。
+    </p>
+    <h3>Webサービスだけで判断してもいいですか？</h3>
+    <p>
+      ここで紹介しているサービスは、様子を知る・情報を整理するための手助けです。
+      医療や介護に関する判断は、かかりつけ医や地域包括支援センターなどの専門家にご相談ください。
+    </p>
+    <h3>「事前登録受付中」のサービスはすぐに使えますか？</h3>
+    <p>
+      事前登録受付中のサービスは、まだ提供が始まっていない場合があります。
+      提供開始時期や料金は、各サービスの公式サイトでご確認ください。
+    </p>
+  </section>
+
+  <section id="consultation">
+    <div class="prose">
+      <h2>公的な窓口・相談先</h2>
+      <p>ひとりで抱え込まず、身近な窓口も頼ってください。</p>
+    </div>
+    <ConsultationList items={careConsultations} />
+    <div class="prose">
+      <Notice>
+        <p>
+          この記事は一般的な情報の整理を目的としたもので、医療・介護・法律に関する個別の助言ではありません。
+          急な体調の変化があるときは、ためらわずに医療機関や119番に連絡してください。
+        </p>
+      </Notice>
+      <p><a href="/care-dementia/">← 親の介護・認知症・家族の備え トップへ戻る</a></p>
+    </div>
+  </section>
+</ArticleLayout>

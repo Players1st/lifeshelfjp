@@ -1,0 +1,109 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import type { ArticleMeta } from '@/data/types';
+import { site } from '@/data/site';
+
+interface Props {
+  article: ArticleMeta;
+  pageId: string;
+  breadcrumbs: { href?: string; label: string }[];
+  toc: { id: string; label: string }[];
+  lead: string;
+}
+const { article, pageId, breadcrumbs, toc, lead } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.published,
+  dateModified: article.updated,
+  inLanguage: 'ja',
+  mainEntityOfPage: new URL(article.path, site.url).toString(),
+  publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
+};
+const fmt = (d: string) => d.replaceAll('-', '.');
+---
+<BaseLayout title={article.title} description={article.description} pageId={pageId} ogType="article" jsonLd={jsonLd}>
+  <Breadcrumbs items={breadcrumbs} />
+  <article class="article">
+    <header class="container art-head">
+      <div class="prose">
+        <p class="eyebrow">特集</p>
+        <h1>{article.title}</h1>
+        <p class="dates small muted">
+          公開 <time datetime={article.published}>{fmt(article.published)}</time>
+          {article.updated !== article.published && <> ／ 更新 <time datetime={article.updated}>{fmt(article.updated)}</time></>}
+        </p>
+        <p class="lead">{lead}</p>
+        <nav class="toc card" aria-labelledby="toc-h">
+          <p id="toc-h" class="toc-h">この記事の内容</p>
+          <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        </nav>
+      </div>
+    </header>
+    <div class="container body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .art-head {
+    padding-top: 28px;
+  }
+  .lead {
+    font-size: 1.05rem;
+  }
+  .toc {
+    margin: 24px 0 8px;
+    box-shadow: none;
+  }
+  .toc-h {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+  .body :global(section) {
+    padding: 36px 0 8px;
+  }
+  .body :global(.prose h2) {
+    padding-top: 12px;
+    border-top: 3px solid var(--c-primary);
+    margin-top: 8px;
+  }
+  .body :global(.prose h3) {
+    margin-top: 1.6em;
+  }
+  .body :global(.prose ul),
+  .body :global(.prose ol) {
+    padding-left: 1.4em;
+    margin: 0 0 1em;
+  }
+  .body :global(.services-wrap) {
+    margin: 20px 0 8px;
+  }
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: var(--c-surface);
+  }
+  .body :global(th),
+  .body :global(td) {
+    border: 1px solid var(--c-line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .body :global(th) {
+    background: var(--c-primary-soft);
+  }
+  .body :global(.table-wrap) {
+    overflow-x: auto;
+    margin: 0 0 1em;
+  }
+</style>

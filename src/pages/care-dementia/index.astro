@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ServiceList from '@/components/ServiceList.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import ConsultationList from '@/components/ConsultationList.astro';
+import Notice from '@/components/Notice.astro';
+import { careAxes } from '@/data/axes';
+import { articles } from '@/data/site';
+import { getServices } from '@/data/services';
+import { careConsultations } from '@/data/consultations';
+
+const pageId = 'care-dementia';
+const title = '親の介護・認知症・家族の備え';
+const description =
+  '親の様子が気になり始めたとき、介護や認知症、家族の備えをどう整理すればよいか。4つの軸と、役立つWebサービス、公的な相談先をまとめました。';
+
+const axesWithServices = careAxes.map((axis) => ({ axis, list: getServices(axis.services) }));
+---
+<BaseLayout title={title} description={description} pageId={pageId}>
+  <Breadcrumbs items={[{ label: title }]} />
+  <section class="section intro">
+    <div class="container">
+      <p class="eyebrow">テーマ</p>
+      <h1>{title}</h1>
+      <p class="lead">
+        「最近ちょっと気になる」から始まることが多い、親の介護や物忘れのこと。すべてを一度に決める必要はありません。
+        下の4つの軸で、いま考えておきたいことを少しずつ整理してみてください。
+      </p>
+      <nav aria-label="4つの軸" class="axis-nav">
+        <ol>
+          {careAxes.map((a) => <li><a href={`#axis-${a.id}`}><span class="n">{a.number}</span>{a.title}</a></li>)}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="feature-h">
+    <div class="container">
+      <h2 id="feature-h" class="visually-hidden">特集</h2>
+      <div class="grid grid--2">
+        <ArticleCard article={articles.firstSteps} label="まず読みたい特集" />
+        <ArticleCard article={articles.moneyLife} label="お金の特集" />
+      </div>
+    </div>
+  </section>
+
+  {axesWithServices.map(({ axis, list }) => (
+    <section class="section axis" id={`axis-${axis.id}`} aria-labelledby={`axis-${axis.id}-h`}>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">整理の軸 {axis.number}</p>
+          <h2 id={`axis-${axis.id}-h`}>{axis.title}</h2>
+          <p>{axis.lead}</p>
+        </div>
+        <div class="questions card">
+          <p class="q-h">考えておきたいこと</p>
+          <ul>{axis.questions.map((q) => <li>{q}</li>)}</ul>
+        </div>
+        {list.length > 0 && (
+          <>
+            <h3 class="list-h">この軸で役立つサービス</h3>
+            <ServiceList services={list} ctx={{ page: pageId, placement: `axis-${axis.id}` }} headingLevel="h4" />
+          </>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--tint" id="consultation" aria-labelledby="consult-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="consult-h">公的な窓口・相談先</h2>
+        <p>Webサービスは整理の手助けです。具体的な判断や手続きは、身近な相談窓口も頼ってください。</p>
+      </div>
+      <ConsultationList items={careConsultations} />
+      <Notice>
+        <p>急な体調の変化や、命に関わるおそれがあるときは、ためらわずに119番や医療機関に連絡してください。</p>
+      </Notice>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .lead {
+    max-width: 700px;
+    color: var(--c-ink-soft);
+  }
+  .axis-nav ol {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .axis-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--c-ink);
+    font-weight: 700;
+  }
+  .axis-nav a:hover {
+    border-color: var(--c-primary);
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c-primary);
+    color: #fff;
+    font-size: 0.85rem;
+    flex: none;
+  }
+  .axis + .axis {
+    border-top: 1px solid var(--c-line);
+  }
+  .questions {
+    margin-bottom: 28px;
+    background: var(--c-accent-soft);
+    border-color: #ecdfc2;
+    box-shadow: none;
+  }
+  .q-h {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .questions ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .list-h {
+    font-size: 1rem;
+    color: var(--c-ink-soft);
+  }
+</style>

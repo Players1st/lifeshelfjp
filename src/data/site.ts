@@ -1,0 +1,43 @@
+import type { ArticleMeta } from './types';
+
+export const site = {
+  name: 'LifeShelf',
+  nameJa: 'ライフシェルフ',
+  url: 'https://lifeshelf.jp',
+  tagline: '暮らしの「気になる」を、棚に並べて整理する。',
+  description:
+    '親の介護・認知症・家族の備え・お金の出入りなど、暮らしの気になることを落ち着いて整理し、状況に合うWebサービス・ツールを見つけるためのガイドです。',
+  locale: 'ja_JP',
+  /** 外部リンクに付与する utm_source */
+  utmSource: 'lifeshelf',
+} as const;
+
+/** グローバルナビ。テーマページを増やしたらここに追加 */
+export const nav = [
+  { href: '/care-dementia/', label: '介護・認知症・家族の備え' },
+  { href: '/money-life/', label: '介護・老後のお金' },
+] as const;
+
+/** 特集記事。新しい記事はここに追加すると一覧・導線に反映される */
+export const articles = {
+  firstSteps: {
+    path: '/care-dementia/first-steps/',
+    title: '親の介護・認知症が気になり始めたら。最初に整理したいことと役立つWebサービスまとめ',
+    shortTitle: '親の介護・認知症が気になり始めたら',
+    description:
+      '親の物忘れや体調の変化が気になり始めたときに、慌てずに整理したい4つのことと、相談先、状況別に役立つWebサービスをまとめました。',
+    published: '2026-12-16',
+    updated: '2026-12-16',
+  },
+  moneyLife: {
+    path: '/money-life/',
+    title: '介護・老後の「お金の出入り」を見える化するWebツール・シミュレーションまとめ',
+    shortTitle: '介護・老後の「お金の出入り」を見える化',
+    description:
+      '介護費用・年金・相続・毎月の固定費。介護や老後のお金の「入る」「出る」をざっくり見える化できる無料ツールやシミュレーションを、使いどころと注意点つきで紹介します。',
+    published: '2026-12-16',
+    updated: '2026-12-16',
+  },
+} satisfies Record<string, ArticleMeta>;
+
+export const articleList: ArticleMeta[] = Object.values(articles);

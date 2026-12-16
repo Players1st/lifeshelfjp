@@ -1,0 +1,176 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import ServiceList from '@/components/ServiceList.astro';
+import ConsultationList from '@/components/ConsultationList.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import Notice from '@/components/Notice.astro';
+import { articles } from '@/data/site';
+import { getServices } from '@/data/services';
+import { moneyConsultations } from '@/data/consultations';
+
+const article = articles.moneyLife;
+const pageId = 'money-life';
+const ctx = (placement: string) => ({ page: pageId, placement });
+
+const toc = [
+  { id: 'intro', label: 'はじめに：「入る」と「出る」を分けて、ざっくり見る' },
+  { id: 'out-care', label: '1. 出るお金：介護費用の目安を知る' },
+  { id: 'in-pension', label: '2. 入るお金：年金の受け取り方を考える' },
+  { id: 'out-fixed', label: '3. 出るお金：毎月の固定費を見直す' },
+  { id: 'pass-on', label: '4. 引き継ぐお金：相続と手続き' },
+  { id: 'quick', label: 'ツール早見表' },
+  { id: 'tips', label: 'ツールを使うときの3つのコツ' },
+  { id: 'consultation', label: '公的な窓口・相談先' },
+];
+---
+<ArticleLayout
+  article={article}
+  pageId={pageId}
+  breadcrumbs={[{ label: article.shortTitle }]}
+  toc={toc}
+  lead="介護や老後のお金は、全体が見えないことがいちばんの不安につながりがちです。この記事では、お金の「入る」「出る」「引き継ぐ」を分けて、無料で試せるシミュレーションやWebツールを、使いどころと注意点つきで紹介します。"
+>
+  <section id="intro" class="prose">
+    <h2>はじめに：「入る」と「出る」を分けて、ざっくり見る</h2>
+    <p>
+      介護や老後のお金について考えようとすると、介護費用、年金、貯蓄、相続と、考えることが一度にたくさん出てきます。
+      最初から正確な数字を出そうとすると手が止まってしまうので、まずは次の4つに分けて「だいたいの位置」を知ることから始めてみてください。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">分類</th><th scope="col">主な中身</th><th scope="col">この記事の項目</th></tr></thead>
+        <tbody>
+          <tr><td>出るお金（大きな支出）</td><td>介護サービスの自己負担、施設の費用など</td><td><a href="#out-care">1. 介護費用の目安</a></td></tr>
+          <tr><td>入るお金</td><td>年金、働いて得る収入など</td><td><a href="#in-pension">2. 年金の受け取り方</a></td></tr>
+          <tr><td>出るお金（毎月の固定費）</td><td>通信費、サブスク、保険など</td><td><a href="#out-fixed">3. 固定費の見直し</a></td></tr>
+          <tr><td>引き継ぐお金</td><td>相続、亡くなったあとの手続き</td><td><a href="#pass-on">4. 相続と手続き</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ここで紹介するツールの多くは、無料・登録不要で、数問に答えるだけで目安がわかるものです。</p>
+  </section>
+
+  <section id="out-care">
+    <div class="prose">
+      <h2>1. 出るお金：介護費用の目安を知る</h2>
+      <p>
+        介護にかかる費用は、在宅か施設か、どのくらいの介護が必要か、住んでいる地域などによって大きく変わります。
+        だからこそ、まずは一般的な目安を知り、「親の年金や貯蓄でどのくらい賄えそうか」をざっくりつかんでおくと、家族で話すときの土台になります。
+      </p>
+      <p>
+        実際に介護保険サービスを使うときの自己負担割合は、所得などによって決まります。詳しくは親が住む市区町村の介護保険担当窓口や地域包括支援センターで確認できます。
+      </p>
+      <h3>介護費用の目安がわかるツール</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['osaifu-check', 'sonae-check'])} ctx={ctx('out-care')} />
+    </div>
+  </section>
+
+  <section id="in-pension">
+    <div class="prose">
+      <h2>2. 入るお金：年金の受け取り方を考える</h2>
+      <p>
+        老後の収入の柱になる公的年金は、受け取り始める年齢を選ぶことができます。
+        65歳より遅らせる「繰り下げ」では月々の額が増え、早める「繰上げ」では月々の額が減ります。
+        どちらが合うかは、健康状態や働き方、ほかの収入・貯蓄によって人それぞれです。
+      </p>
+      <p>
+        シミュレーションで損益分岐の目安を知ったうえで、正式な見込額は「ねんきん定期便」や日本年金機構の「ねんきんネット」で確認しておくと安心です。
+        制度は改正されることがあるため、最新の情報は公式の案内でご確認ください。
+      </p>
+      <h3>年金の受け取り方を比べられるツール</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['nenkin-kuriage'])} ctx={ctx('in-pension')} />
+    </div>
+  </section>
+
+  <section id="out-fixed">
+    <div class="prose">
+      <h2>3. 出るお金：毎月の固定費を見直す</h2>
+      <p>
+        介護費用のような大きな支出に備えるうえで、毎月の固定費の見直しは取り組みやすい一歩です。
+        使っていないサブスクや、家族で重複している契約がないかを確認するだけでも、年間で見ると差が出ることがあります。
+      </p>
+      <p>
+        また、親の介護費用を子ども世代が一部負担する可能性があるなら、自分たちの家計の全体像を把握しておくことも役立ちます。
+        親のスマホやカードの契約を一緒に棚卸ししておくと、もしものときの手続きもスムーズになります。
+      </p>
+      <h3>固定費・家計を見える化するツール</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['subscclear', 'pairdekakei'])} ctx={ctx('out-fixed')} />
+    </div>
+  </section>
+
+  <section id="pass-on">
+    <div class="prose">
+      <h2>4. 引き継ぐお金：相続と手続き</h2>
+      <p>
+        相続税は、すべての人にかかるわけではありません。遺産の総額が基礎控除額（3,000万円＋600万円×法定相続人の数）以下であれば、原則として相続税はかかりません。
+        まずは「うちは対象になりそうか」を知ることで、準備の優先度を考えやすくなります。
+      </p>
+      <p>
+        また、家族が亡くなったあとには、役所・年金・銀行・携帯電話などさまざまな手続きがあり、期限が決まっているものもあります。
+        全体像を事前に知っておくことは、残される家族の負担を軽くすることにつながります。
+      </p>
+      <h3>相続・手続きを整理できるツール</h3>
+    </div>
+    <div class="services-wrap">
+      <ServiceList services={getServices(['uchi-souzokuzei', 'tetsuzukicho', 'nokosucloud'])} ctx={ctx('pass-on')} />
+    </div>
+  </section>
+
+  <section id="quick" class="prose">
+    <h2>ツール早見表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">知りたいこと</th><th scope="col">ツール</th><th scope="col">料金・登録</th></tr></thead>
+        <tbody>
+          <tr><td>親の介護費用と、貯蓄がもつ期間の目安</td><td><a href="#out-care">親の介護おサイフ診断</a></td><td>無料・登録不要</td></tr>
+          <tr><td>認知症になる前に決めておきたいお金のこと</td><td><a href="#out-care">備えチェック</a></td><td>無料（詳細レポートは有料）</td></tr>
+          <tr><td>年金を何歳から受け取るか</td><td><a href="#in-pension">年金、何歳から？</a></td><td>無料・登録不要</td></tr>
+          <tr><td>使っていないサブスクの洗い出し</td><td><a href="#out-fixed">サブスククリア</a></td><td>事前登録受付中</td></tr>
+          <tr><td>相続税がかかるかどうか</td><td><a href="#pass-on">うちの相続税</a></td><td>無料・登録不要</td></tr>
+          <tr><td>亡くなったあとの手続きの全体像</td><td><a href="#pass-on">てつづき帳</a></td><td>先行登録受付中</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tips" class="prose">
+    <h2>ツールを使うときの3つのコツ</h2>
+    <ol>
+      <li>
+        <strong>数字は「目安」として受け止める</strong><br />
+        シミュレーションの結果は、一般的な前提にもとづく概算です。実際の金額は個別の事情で変わるため、方向性をつかむために使いましょう。
+      </li>
+      <li>
+        <strong>結果を家族と共有する</strong><br />
+        ひとりで抱えず、きょうだいや親本人と結果を見ながら話すと、役割分担や本人の希望を確かめるきっかけになります。
+      </li>
+      <li>
+        <strong>気になる点は専門家・公的窓口へ</strong><br />
+        年金は日本年金機構、介護保険は市区町村、相続税は税務署や税理士など、正式な判断は専門の窓口で確認してください。
+      </li>
+    </ol>
+    <p>親の様子が気になり始めたときの整理全体については、こちらの特集もどうぞ。</p>
+    <ArticleCard article={articles.firstSteps} label="あわせて読みたい" />
+  </section>
+
+  <section id="consultation">
+    <div class="prose">
+      <h2>公的な窓口・相談先</h2>
+    </div>
+    <ConsultationList items={moneyConsultations} />
+    <div class="prose">
+      <Notice>
+        <p>
+          この記事は一般的な情報の整理を目的としたもので、税務・法律・金融に関する個別の助言や、特定の金融商品をすすめるものではありません。
+          掲載している制度の内容は記事公開時点の一般的なもので、改正される場合があります。
+        </p>
+      </Notice>
+    </div>
+  </section>
+</ArticleLayout>
