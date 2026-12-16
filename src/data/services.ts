@@ -1,4 +1,5 @@
-import type { Service, ServiceTag } from './types';
+import type { Service, ServiceIcon, ServiceTag } from './types';
+import iconData from './service-icons.json';
 
 /**
  * 掲載サービスの一元管理データ。
@@ -8,11 +9,14 @@ import type { Service, ServiceTag } from './types';
 const SHOWCASE_BASE = 'https://showcase.p1st.app';
 const showcaseUrl = (slug: string) => `${SHOWCASE_BASE}/${slug}/`;
 
-type ServiceInput = Omit<Service, 'id' | 'url'> & { url?: string };
+const icons = iconData as Record<string, ServiceIcon>;
+
+type ServiceInput = Omit<Service, 'id' | 'url' | 'icon'> & { url?: string };
 const define = (s: ServiceInput): Service => ({
   ...s,
   id: s.slug,
   url: s.url ?? showcaseUrl(s.slug),
+  icon: icons[s.slug],
 });
 
 export const services: Service[] = [

@@ -31,15 +31,18 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     margin-top: 40px;
-    background: #2f3a35;
-    color: #e9ece9;
+    background: #f6eadc;
+    color: var(--c-ink);
     padding: 40px 0 24px;
   }
   a {
-    color: #e9ece9;
+    color: var(--c-ink);
+  }
+  a:hover {
+    color: var(--c-link);
   }
   .muted {
-    color: #b8c0bb;
+    color: var(--c-ink-soft);
   }
   .cols {
     display: grid;
@@ -65,10 +68,10 @@ const year = new Date().getFullYear();
     margin-bottom: 4px;
   }
   .note {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid #e8d5c0;
     margin-top: 28px;
     padding-top: 18px;
-    color: #c9d0cb;
+    color: var(--c-ink-soft);
   }
   .copy {
     margin: 12px 0 0;
