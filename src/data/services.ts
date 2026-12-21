@@ -116,7 +116,7 @@ export const services: Service[] = [
     ],
     tags: ['hospital', 'care'],
     status: 'preregistration',
-    price: '買い切り1,480円（税込）',
+    price: '買い切り1,480円（税込）・事前登録は無料',
     priority: 'core',
   }),
   define({
@@ -135,7 +135,7 @@ export const services: Service[] = [
     ],
     tags: ['health', 'care'],
     status: 'preregistration',
-    price: '家族プラン 月額980円（予定）',
+    price: 'ひとりプラン無料／家族プラン 月額980円（予定）',
     priority: 'core',
   }),
 
@@ -156,7 +156,7 @@ export const services: Service[] = [
     ],
     tags: ['home-safety', 'care'],
     status: 'preregistration',
-    price: '1回480円',
+    price: 'お試し診断無料／家全体は1回480円',
     priority: 'core',
   }),
 
@@ -274,7 +274,7 @@ export const services: Service[] = [
     ],
     tags: ['after-death', 'family-prep'],
     status: 'preregistration',
-    price: '4,980円（買い切り・税込）',
+    price: '買い切り4,980円（税込）・事前登録は無料',
     priority: 'core',
   }),
   define({
@@ -314,7 +314,7 @@ export const services: Service[] = [
     ],
     tags: ['senior-self', 'health', 'watch'],
     status: 'preregistration',
-    price: '家族プラン 月額980円（予定）',
+    price: '記録は無料／家族プラン 月額980円（予定）',
     priority: 'related',
   }),
   define({
@@ -333,7 +333,7 @@ export const services: Service[] = [
     ],
     tags: ['senior-self', 'health'],
     status: 'preregistration',
-    price: '月額480円（予定）',
+    price: '毎朝の判定は無料／家族への通知つき 月額480円（予定）',
     priority: 'related',
   }),
   define({
