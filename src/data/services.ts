@@ -116,7 +116,7 @@ export const services: Service[] = [
     ],
     tags: ['hospital', 'care'],
     status: 'preregistration',
-    price: '買い切り1,480円（税込）',
+    price: '買い切り1,480円（税込）・事前登録は無料',
     priority: 'core',
   }),
   define({
@@ -156,7 +156,7 @@ export const services: Service[] = [
     ],
     tags: ['home-safety', 'care'],
     status: 'preregistration',
-    price: '初回お試し診断無料／家全体の診断 1回480円',
+    price: 'お試し診断無料／家全体は1回480円',
     priority: 'core',
   }),
 
@@ -274,7 +274,7 @@ export const services: Service[] = [
     ],
     tags: ['after-death', 'family-prep'],
     status: 'preregistration',
-    price: '4,980円（買い切り・税込）',
+    price: '買い切り4,980円（税込）・事前登録は無料',
     priority: 'core',
   }),
   define({
