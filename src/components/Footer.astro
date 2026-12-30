@@ -1,6 +1,8 @@
 ---
 import { site, nav, articleList, legalLinks, operator } from '@/data/site';
-const year = new Date().getFullYear();
+import { yearInJapan } from '@/lib/year';
+// ビルド時の年。年明け後に再デプロイしなくても、下の script が閲覧時の年に更新する。
+const year = yearInJapan();
 ---
 <footer class="site-footer">
   <div class="container">
@@ -31,9 +33,15 @@ const year = new Date().getFullYear();
       </ul>
       <p class="operator">運営会社：<a href={operator.url} target="_blank" rel="noopener">{operator.name}</a></p>
     </div>
-    <p class="small muted copy">&copy; {year} {site.name}</p>
+    <p class="small muted copy">&copy; <span data-copyright-year>{year}</span> {site.name}</p>
   </div>
 </footer>
+<script>
+  import { yearInJapan } from '@/lib/year';
+  const el = document.querySelector('[data-copyright-year]');
+  // 端末の時計が遅れていても、ビルド時の年より前には戻さない
+  if (el && yearInJapan() > Number(el.textContent)) el.textContent = String(yearInJapan());
+</script>
 <style>
   .site-footer {
     margin-top: 40px;
